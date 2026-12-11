@@ -36,6 +36,12 @@ for (const [file, source] of sheets.slice(0, 3)) {
 const verse = read("src/components/verse-sheet.tsx");
 expect(!verse.includes("Keyboard.addListener"), "VerseSheet must not manually lift a translucent modal.");
 
+const translation = read("src/components/translation-sheet.tsx");
+expect(
+  /<SheetModal[\s\S]*?snapPoints=/.test(translation),
+  "TranslationSheet must use a constrained sheet so long copy wraps within the viewport."
+);
+
 if (failures.length) {
   console.error(failures.map((failure) => `- ${failure}`).join("\n"));
   process.exit(1);

@@ -7,6 +7,15 @@ import { useTranslations } from "@/lib/scripture";
 import { Icon, IconButton } from "@/components/ui";
 import SheetModal from "@/components/sheet-modal";
 
+const SNAP_POINTS = ["58%", "90%"];
+const PUBLICATION_YEARS: Record<TranslationId, number> = {
+  KJV: 1611,
+  NASB: 2020,
+  NIV: 2011,
+  NKJV: 1982,
+  ESV: 2001,
+};
+
 /** Pick the translation the reader, search and library snippets use. */
 export default function TranslationSheet({
   open,
@@ -29,6 +38,7 @@ export default function TranslationSheet({
     <SheetModal
       visible={open}
       onRequestClose={onClose}
+      snapPoints={SNAP_POINTS}
       backgroundColor={c.card}
       contentStyle={[
         styles.sheet,
@@ -68,7 +78,7 @@ export default function TranslationSheet({
               <View style={styles.body}>
                 <Text style={[styles.name, { color: c.text }]}>{t.name}</Text>
                 <Text style={[styles.blurb, { color: c.subtext }]} numberOfLines={2}>
-                  {blocked ? "Coming Soon" : t.blurb}
+                  {blocked ? "Coming Soon" : PUBLICATION_YEARS[id]}
                 </Text>
               </View>
               {selected ? <Icon name="check" size={20} color={c.ox} /> : null}
