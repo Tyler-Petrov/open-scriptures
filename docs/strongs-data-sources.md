@@ -35,11 +35,39 @@ for attribution and records of modifications. This is a candidate for a separate
 coverage review, not data included in this PR. Rights and editions of translation text need to
 be checked separately from permission to use tagging data.
 
-The current KJV source remains `kaiserlik/kjv`, aligned to the project's `aruljohn/Bible-kjv`
-text. The shared dictionary remains the existing merged dataset. The source builder's phrase
-propagation is inherited behavior, not an independently reviewed linguistic alignment. It now
-preserves multiple tags on linked words instead of dropping every tag after the first.
-Translator-supplied italic words are excluded from links and occurrence indexes, including
-when a phrase link overlaps them. Other translations require
-verified mappings for the exact edition. Merely putting Hebrew/Greek and English together,
-or matching similar English words, does not supply those mappings.
+## September 5 source audit and replacement
+
+The prior `kaiserlik/kjv` source was inspected at its sole Genesis file commit,
+`ab09076f8767`, including the next verses. The raw Genesis 1:1 lacks H776 at its end;
+1:2 has its own H776 on its opening earth phrase, but lacks H4325 on its ending waters phrase.
+Across Genesis 1:1–3 together, the scraped source has one fewer H776, H4325, and H216 than
+CrossWire's explicit markup. These omissions are not tags carried into the next verse.
+Fixtures and a regression test preserve this evidence. The scraper's README does not document
+phrase boundaries or a cross-verse convention. Its data is no longer used to build word links.
+
+The replacement is [CrossWire KJV 3.1](https://gitlab.com/crosswire-bible-society/kjv), pinned to
+`d490be7e34762deb2c76cb2c1306d4808e27890d`. The source XML SHA-256 is
+`4bcbfe45722fca396adbeac9c81025bbb173cb1e30296da90864f0400cb0e3f5`.
+The builder verifies that checksum and reads explicit OSIS `w` boundaries. Notes and headings
+are excluded; verse start/end milestones are paired. No backward or forward tag expansion remains.
+Translator-supplied `transChange type="added"` text is excluded from links and occurrence indexes.
+
+CrossWire Bible Society holds copyright in the markup and its `kjv.conf` grants use of the text
+for any purpose. Preserve that attribution and consult the upstream license declaration at the
+pinned revision. The separate lexicon remains the existing merged dictionary from
+`openscriptures/strongs` and supplemental `kaiserlik/kjv` lexicon fields; this change replaces
+English word links, not dictionary definitions.
+
+Against the current `aruljohn/Bible-kjv` server wording, 30,247 verses match and 855 are rejected.
+Case/punctuation may differ, but the entire word sequence must match; differences such as
+"firstborn" versus "first born" cause rejection. No server Scripture text is replaced.
+All rejected references and source metadata are recorded in `packages/backend/data/strongs/kjv-source.json`.
+
+This is a more complete, explicitly bounded source, not a guarantee of linguistic correctness.
+[CrossWire's roadmap](https://wiki.crosswire.org/CrossWire_KJV#Road_map) acknowledges inherited
+backward-greedy OT word groups and planned corrections. CrossWire groups H853 and H1254 on
+"created" in Genesis 1:1; the user's BLB screenshots show H1254 on created and the first H853
+as a separate original-language row without English text. We preserve and disclose that source
+difference rather than invent an exception from one screenshot. This output is lexicon links,
+not a complete original-word inventory or BLB-equivalent interlinear. Counts remain counts of
+linked verses, not a complete original-language concordance.

@@ -1,0 +1,158 @@
+{
+  "purpose": "Research audit; not a production import or complete-coverage claim",
+  "inventory": {
+    "kjv": {
+      "url": "https://downloads.bibletags.org/downloads/tagsets-kjv.json",
+      "sha256": "dbf7f3c1a8454bfe538ee20eff8267bc76b34927718167e63b9db7e39325f945",
+      "records": 31218,
+      "distinctReferences": 31218,
+      "statuses": {
+        "none": 20,
+        "automatch": 31126,
+        "unconfirmed": 72
+      },
+      "recordsWithNonemptyLinks": 31198
+    },
+    "esv": {
+      "url": "https://downloads.bibletags.org/downloads/tagsets-esv.json",
+      "sha256": "b6a1434f438b7ad19aa6578c66c0b89672c7206d9dcc00abf32750ff77ec2a73",
+      "records": 31220,
+      "distinctReferences": 31202,
+      "statuses": {
+        "none": 60,
+        "automatch": 16526,
+        "unconfirmed": 13805,
+        "confirmed": 829
+      },
+      "recordsWithNonemptyLinks": 31160
+    },
+    "nasb": {
+      "url": "https://downloads.bibletags.org/downloads/tagsets-nasb.json",
+      "sha256": "8152436b35e909bf97efb1b4be450dd0878dd2f96d253b3915c5f4d6d1e33b3e",
+      "records": 31206,
+      "distinctReferences": 31206,
+      "statuses": {
+        "none": 36,
+        "automatch": 30081,
+        "unconfirmed": 1026,
+        "confirmed": 63
+      },
+      "recordsWithNonemptyLinks": 31170
+    },
+    "niv11": {
+      "url": "https://downloads.bibletags.org/downloads/tagsets-niv11.json",
+      "sha256": "2fd7c376e0e54204208bbfe4cc27b6d25b3cf2d1dc4a6ddbf9d87515dfc8f3ea",
+      "records": 31203,
+      "distinctReferences": 31203,
+      "statuses": {
+        "automatch": 31010,
+        "none": 137,
+        "unconfirmed": 56
+      },
+      "recordsWithNonemptyLinks": 31066
+    }
+  },
+  "originalSource": {
+    "url": "https://raw.githubusercontent.com/educational-resources-and-services/bibletags-usfm/c2e6f07a04e3595313421ca4210ab317a9c89266/usfm/uhb/01-GEN.usfm",
+    "sha256": "7d2c8030a4334879d80042f7a76143445636d8a70a3bfad44fd4dc47066009b1"
+  },
+  "comparison": "Original word parts collapsed to parent Strong's codes only for BLB comparison; stored links preserve parts",
+  "samples": [
+    {
+      "loc": "01001001",
+      "reference": "https://www.blueletterbible.org/kjv/gen/1/1/t_conc_1001",
+      "status": "unconfirmed",
+      "textHashMatched": true,
+      "linkedWordAgreements": 9,
+      "differences": [
+        {
+          "position": 2,
+          "word": "the",
+          "blb": [
+            "H7225"
+          ],
+          "candidate": []
+        }
+      ]
+    },
+    {
+      "loc": "01001002",
+      "reference": "https://www.blueletterbible.org/kjv/gen/1/2/t_conc_1002",
+      "status": "unconfirmed",
+      "textHashMatched": true,
+      "linkedWordAgreements": 21,
+      "differences": [
+        {
+          "position": 13,
+          "word": "the",
+          "blb": [
+            "H6440"
+          ],
+          "candidate": []
+        },
+        {
+          "position": 15,
+          "word": "of",
+          "blb": [
+            "H8415"
+          ],
+          "candidate": [
+            "H6440"
+          ]
+        },
+        {
+          "position": 16,
+          "word": "the",
+          "blb": [
+            "H8415"
+          ],
+          "candidate": []
+        },
+        {
+          "position": 19,
+          "word": "the",
+          "blb": [
+            "H7307"
+          ],
+          "candidate": []
+        },
+        {
+          "position": 21,
+          "word": "of",
+          "blb": [
+            "H430"
+          ],
+          "candidate": [
+            "H7307"
+          ]
+        },
+        {
+          "position": 25,
+          "word": "the",
+          "blb": [
+            "H6440"
+          ],
+          "candidate": []
+        },
+        {
+          "position": 27,
+          "word": "of",
+          "blb": [
+            "H4325"
+          ],
+          "candidate": [
+            "H6440"
+          ]
+        }
+      ]
+    },
+    {
+      "loc": "01001003",
+      "reference": "https://www.blueletterbible.org/kjv/gen/1/3/t_conc_1003",
+      "status": "unconfirmed",
+      "textHashMatched": true,
+      "linkedWordAgreements": 11,
+      "differences": []
+    }
+  ]
+}

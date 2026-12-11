@@ -11,6 +11,18 @@ const input = new URL("../data/strongs/KJV/", import.meta.url).pathname;
 const dictionary = new URL("../data/strongs/dict.json", import.meta.url).pathname;
 const documents = prepareStrongs({ input, dictionary, translation: "KJV", source: "test" });
 
+test("replacement source restores verse endings and excludes mismatched editions", () => {
+  const genesis = JSON.parse(readFileSync(resolve(input, "Genesis.json")));
+  const ending = genesis.chapters[0][0].find(s => s[0] === "the earth");
+  assert.deepEqual(ending, ["the earth", ["H776"]]);
+  assert.deepEqual(genesis.chapters[0][1].find(s => s[0] === "of the waters"), ["of the waters", ["H4325"]]);
+  const metadata = JSON.parse(readFileSync(new URL("../data/strongs/kjv-source.json", import.meta.url)));
+  assert.equal(metadata.matchedVerses + metadata.rejectedVerses.length, 31102);
+  // Tubalcain vs Tubal–cain: the importer must not invent a word-boundary mapping.
+  assert.ok(metadata.rejectedVerses.includes("Gen.4.22"));
+  assert.equal(genesis.chapters[3][21], 0);
+});
+
 test("every migrated verse preserves the exact source text, codes, and italics", () => {
   let matched = 0;
   const keys = [];

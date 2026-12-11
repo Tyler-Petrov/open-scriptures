@@ -7,7 +7,8 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? "playwright")
 const dir = resolve(process.env.STRONGS_EVIDENCE_DIR ?? "/tmp/strongs-multi-evidence");
 mkdirSync(dir, { recursive: true });
 const client = new ConvexHttpClient("http://127.0.0.1:3210");
-const codes = ["H1254", "H853"];
+// CrossWire's explicit grouping differs from BLB's separate untranslated row.
+const codes = ["H853", "H1254"];
 const expected = await Promise.all(codes.map(async code => ({
   code,
   entry: await client.query("strongs:entry", { code }),
@@ -24,6 +25,10 @@ try {
   const word = page.locator("[data-scode]").filter({ hasText: /^created$/ }).first();
   await word.waitFor({ timeout: 30000 });
   assert.deepEqual(JSON.parse(await word.getAttribute("data-scode")), codes);
+  const earth = page.getByRole("button", { name: "Verse 1", exact: true }).locator("[data-scode]").filter({ hasText: /^the earth$/ });
+  assert.deepEqual(JSON.parse(await earth.getAttribute("data-scode")), ["H776"]);
+  const waters = page.getByRole("button", { name: "Verse 2", exact: true }).locator("[data-scode]").filter({ hasText: /^of the waters$/ });
+  assert.deepEqual(JSON.parse(await waters.getAttribute("data-scode")), ["H4325"]);
   // The tuple's presence must not make ordinary words italic.
   assert.equal(await word.evaluate(el => getComputedStyle(el).fontStyle), "normal");
   await page.screenshot({ path: `${dir}/reader.png` });

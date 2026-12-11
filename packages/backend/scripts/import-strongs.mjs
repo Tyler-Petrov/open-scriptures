@@ -32,7 +32,7 @@ function excludeSuppliedLinks(links) {
   });
 }
 
-/** Accept only a translation's independently verified source spans. No projection
+/** Accept a translation's source spans and validate their structure. No projection
  * from KJV onto other translations. Output contains offsets, never verse text. */
 export function prepareStrongs({ input, translation, source, dictionary }) {
   if (!TRANSLATION_IDS.includes(translation) || !source?.trim()) throw Error("Translation and alignment source are required.");
@@ -133,10 +133,14 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     import: { type: "boolean", default: false },
   } });
   if (values.translation !== "KJV" && (!values.input || !values.source)) throw Error("Other translations require --input and --source for their own verified alignments.");
+  if (values.input && !values.source) throw Error("Custom alignment inputs require an explicit --source label.");
   const documents = prepareStrongs({
     translation: values.translation,
     input: resolve(values.input ?? `${backend}/data/strongs/KJV`),
-    source: values.source ?? "kaiserlik/kjv; aligned to aruljohn/Bible-kjv by build-strongs.py",
+    source: values.source ?? (() => {
+      const metadata = readJson(`${backend}/data/strongs/kjv-source.json`);
+      return `${metadata.source}; revision ${metadata.revision}; explicit OSIS word boundaries`;
+    })(),
     dictionary: `${backend}/data/strongs/dict.json`,
   });
   mkdirSync(values.out, { recursive: true });

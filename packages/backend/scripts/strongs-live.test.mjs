@@ -9,10 +9,14 @@ const client = new ConvexHttpClient("http://127.0.0.1:3210");
 
 test("deployed queries serve migrated entries, exact word links, and ordered references", async () => {
   const chapter = await client.query("strongs:chapter", { translation: "KJV", book: "Gen", chapter: 1 });
+  assert.match(chapter.source, /^CrossWire KJV 3.1;/);
   const original = JSON.parse(readFileSync(new URL("../data/strongs/KJV/Genesis.json", import.meta.url)));
   const text = original.chapters[0][0].map(s => s[0]).join("");
   const spans = linkedSpans(text, chapter.verses[0]);
   assert.equal(spans.map(s => s[0]).join(""), text);
+  assert.deepEqual(spans.find(s => s[0] === "the earth")[1], ["H776"]);
+  const mismatched = await client.query("strongs:chapter", { translation: "KJV", book: "Gen", chapter: 4 });
+  assert.equal(mismatched.verses[21], null);
   const code = spans.find(s => s[1])[1][0];
   const entry = await client.query("strongs:entry", { code });
   assert.ok(entry.o);

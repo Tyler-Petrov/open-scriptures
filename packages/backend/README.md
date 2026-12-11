@@ -77,10 +77,11 @@ licensed input files outside this repository. Only fingerprint and offset metada
 The initial import is intentionally separate from updating an existing dataset; updates need an
 explicit migration that keeps chapter links and occurrence indexes consistent.
 
-To regenerate the public-domain KJV source, run
-`python3 packages/backend/scripts/build-strongs.py`. The dictionary and raw alignment inputs
-live under `packages/backend/data/strongs`, outside both the mobile bundle and Convex function
-imports. Source URLs are recorded in the builder.
+To regenerate the KJV word links, run `python3 packages/backend/scripts/build-strongs.py`.
+The builder downloads a pinned CrossWire KJV 3.1 OSIS XML revision and verifies its SHA-256.
+`--osis /path/to/kjv.osis.xml` accepts a local copy with the same checksum. The separate shared
+dictionary is preserved. Data stays outside the mobile bundle and Convex function imports.
+`data/strongs/kjv-source.json` records provenance, the checksum, coverage, and every rejected verse.
 
 ### Verification
 
@@ -96,8 +97,8 @@ npm run lint
 
 New links use `codes: string[]`. The reader presents every linked dictionary entry as a choice
 in the word sheet and loads the selected entry's references. Multiple codes never become a
-single comma-separated lookup key. The KJV builder now preserves every source tag, including
-detached tags, and the concordance includes a verse once for each of its linked codes.
+single comma-separated lookup key. The KJV builder preserves codes within CrossWire's explicit word/phrase elements. It does not
+spread codes to neighboring text. The concordance includes a verse once for each linked code.
 
 The schema also accepts the earlier `code: string | null` form so previously imported rows
 remain readable during deployment. The import script always writes the new form. For data that
@@ -152,8 +153,14 @@ backend seeded with KJV chapter text plus Strong's data, and Expo running on por
 node packages/backend/scripts/strongs-browser.mjs
 ```
 
-The current KJV rebuild maps 30,360 of 31,102 verses and contains 3,719 multi-code spans.
-Removing supplied-word links cleared 14,220 previously linked spans. A full comparison preserves
-verse text, coverage, and each word's italic flag. Reference counts describe the available links in this dataset,
-not an independently complete concordance. See `docs/strongs-data-sources.md` for provenance,
-BLB's documented approach, and standards and open-data options.
+The current KJV rebuild maps 30,247 of 31,102 verses. The remaining 855 have word-sequence
+or word-boundary differences from our server's KJV text and remain unlinked. Matching permits
+case and punctuation differences but never inserts, deletes, substitutes, or reorders words.
+The displayed text is always the server's exact wording. Supplied words remain unlinked.
+
+CrossWire fixes missing verse-ending tags in the earlier scraped source, but is not equivalent
+to BLB's reviewed interlinear. It still groups H853 with H1254 on "created" in Genesis 1:1, whereas
+BLB displays the first H853 occurrence with no English word. CrossWire also documents inherited
+OT phrase groupings it plans to revise. We preserve its explicit markup without adding inferred
+ranges, and do not claim an independently verified linguistic alignment or complete original-word
+concordance. See `docs/strongs-data-sources.md` for the audit and source limitations.
